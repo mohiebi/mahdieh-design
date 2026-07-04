@@ -243,10 +243,20 @@
   }
 
   .lang-fa,
+  [lang="fa"],
+  [dir="rtl"],
   .lang-fa h1,
   .lang-fa h2,
   .lang-fa h3,
-  .lang-fa h4 {
+  .lang-fa h4,
+  [lang="fa"] h1,
+  [lang="fa"] h2,
+  [lang="fa"] h3,
+  [lang="fa"] h4,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
     --font-display: var(--font-fa-display);
     --font-sans: var(--font-fa);
     --font-mono: var(--font-fa);
@@ -263,57 +273,42 @@
 }
 
 @layer components {
-  .lang-fa,
-  .lang-fa body,
-  .lang-fa p,
-  .lang-fa span,
-  .lang-fa div,
-  .lang-fa label,
-  .lang-fa input,
-  .lang-fa textarea,
-  .lang-fa select,
-  .lang-fa button,
-  .lang-fa a,
-  .lang-fa .font-sans,
-  .lang-fa .font-mono {
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]),
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) :where(body, p, span, div, label, input, textarea, select, button, a, .font-sans, .font-mono),
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]):where(body, p, span, div, label, input, textarea, select, button, a, .font-sans, .font-mono) {
     font-family: var(--font-fa) !important;
     letter-spacing: normal;
   }
 
-  .lang-fa h1,
-  .lang-fa h2,
-  .lang-fa h3,
-  .lang-fa h4,
-  .lang-fa h1 *,
-  .lang-fa h2 *,
-  .lang-fa h3 *,
-  .lang-fa h4 *,
-  .lang-fa .font-display,
-  .lang-fa .font-display * {
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) :where(h1, h2, h3, h4, .font-display),
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]):where(h1, h2, h3, h4, .font-display),
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) :where(h1, h2, h3, h4, .font-display) * {
     font-family: var(--font-fa-display) !important;
     letter-spacing: normal;
   }
 
-  .lang-fa h1,
-  .lang-fa .font-display {
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) h1,
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]):where(h1) {
     font-size: clamp(3.5rem, 9vw, 8rem);
     line-height: 1.08;
   }
 
-  .lang-fa h2 {
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) h2,
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]):where(h2) {
     font-size: clamp(3rem, 7vw, 6.5rem);
     line-height: 1.12;
   }
 
-  .lang-fa h3 {
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) h3,
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]):where(h3) {
     font-size: clamp(2rem, 4vw, 3.75rem);
     line-height: 1.15;
   }
 
-  .lang-fa header nav,
-  .lang-fa header nav a,
-  .lang-fa header .font-mono,
-  .lang-fa header .site-button-compact {
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) header nav,
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) header nav a,
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) header .font-mono,
+  :where(.lang-fa, [lang="fa"], [dir="rtl"]) header .site-button-compact {
     font-size: 0.875rem !important;
     letter-spacing: normal;
     text-transform: none;

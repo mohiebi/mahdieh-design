@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { Footer } from '@/components/components/Contact';
 import { Nav } from '@/components/components/Nav';
 import { Reveal } from '@/components/components/Reveal';
-import { localizedPath, packagePathBySlug, siteCopy, type Locale } from '@/lib/i18n';
+import { localizedPath, packagePathBySlug, pageClass, pageDir, siteCopy, type Locale } from '@/lib/i18n';
 
 type Service = {
   slug: string;
@@ -49,6 +49,33 @@ function getPriceData(pkg: Package, locale: Locale): { amount: number | null; la
   if (pkg.price_usd) return { amount: Number(pkg.price_usd), label: 'USD' };
   if (pkg.price_toman) return { amount: Number(pkg.price_toman), label: 'Toman' };
   return { amount: null, label: '' };
+}
+
+function ServiceHeroTitle({ title }: { title: string }) {
+  const cleanTitle = title.replace(/\.$/, '');
+  const words = cleanTitle.trim().split(/\s+/);
+
+  if (words.length < 2) {
+    return (
+      <>
+        {cleanTitle}
+        <span className="text-accent">.</span>
+      </>
+    );
+  }
+
+  const beforeFinalPhrase = words.slice(0, -2).join(' ');
+  const finalPhrase = words.slice(-2).join('\u00a0');
+
+  return (
+    <>
+      {beforeFinalPhrase && `${beforeFinalPhrase} `}
+      <span className="whitespace-nowrap">
+        {finalPhrase}
+        <span className="text-accent">.</span>
+      </span>
+    </>
+  );
 }
 
 function ServiceRow({
@@ -246,7 +273,7 @@ export default function ServicesIndex({ services, packages = [], locale = 'en' }
   const isRtl = locale === 'fa';
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div dir={pageDir(locale)} lang={locale} className={pageClass(locale)}>
       <Head title="Services — Mahdieh Baghoolizadeh" />
       <Nav locale={locale} />
 
@@ -262,8 +289,7 @@ export default function ServicesIndex({ services, packages = [], locale = 'en' }
                 {t.services.eyebrow}
               </div>
               <h1 className="font-display text-6xl md:text-8xl lg:text-[10rem] leading-[0.9] max-w-5xl">
-                {t.services.title.replace(/\.$/, '')}
-                <span className="text-accent">.</span>
+                <ServiceHeroTitle title={t.services.title} />
               </h1>
             </Reveal>
           </div>

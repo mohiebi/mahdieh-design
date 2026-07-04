@@ -41,6 +41,12 @@ export const stripLocaleFromPath = (path: string) => {
     return `/brief${legacyBrief[2] ?? ''}${query}${hash}`;
   }
 
+  const faSuffix = pathname.match(/^\/(process|services|packages\/[^/]+)(?:\/fa)$/);
+
+  if (faSuffix) {
+    return `/${faSuffix[1]}${query}${hash}`;
+  }
+
   const stripped = pathname.replace(/^\/(fa|de)(?=\/|$)/, '') || '/';
 
   return `${stripped}${query}${hash}`;
@@ -60,6 +66,7 @@ export const localizedPath = (path: string, locale: Locale) => {
   if (locale === 'fa') {
     if (cleanPath === '/brief') return '/brief/fa';
     if (cleanPath === '/brief/thanks') return '/brief/fa/thanks';
+    if (cleanPath === '/process') return '/process/fa';
     if (cleanPath === '/services') return '/services/fa';
     if (cleanPath.startsWith('/services/')) return `${cleanPath}/fa`;
     if (cleanPath.startsWith('/packages/')) return `${cleanPath}/fa`;
