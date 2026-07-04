@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PortfolioController::class, 'home'])->name('home');
 Route::get('/process', [PortfolioController::class, 'process'])->name('process');
+Route::get('/process/fa', [PortfolioController::class, 'processFa'])->name('process.fa');
 Route::get('/services', [PortfolioController::class, 'services'])->name('services.index');
 Route::get('/services/fa', [PortfolioController::class, 'servicesFa'])->name('services.index.fa');
 Route::get('/services/{service}/fa', [PortfolioController::class, 'serviceFa'])->name('services.show.fa');

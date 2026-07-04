@@ -73,6 +73,11 @@ class PortfolioController extends Controller
         return $this->processFor('en');
     }
 
+    public function processFa(): Response
+    {
+        return $this->processFor('fa');
+    }
+
     public function processLocalized(string $locale): Response
     {
         return $this->processFor($this->locale($locale));

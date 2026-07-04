@@ -5,6 +5,7 @@ use App\Models\BriefSubmission;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Support\Facades\File;
+use Inertia\Testing\AssertableInertia as Assert;
 
 it('blocks non-admin users from admin routes', function (): void {
     $user = User::factory()->create();
@@ -119,6 +120,14 @@ it('only renders published project pages publicly', function (): void {
 
     $this->get('/projects/published')->assertOk();
     $this->get('/projects/draft')->assertNotFound();
+});
+
+it('renders the Persian process page', function (): void {
+    $this->get('/process/fa')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('process')
+            ->where('locale', 'fa'));
 });
 
 it('redirects guests away from the brief', function (): void {
