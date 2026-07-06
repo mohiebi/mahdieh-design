@@ -3,7 +3,7 @@
     $seoLocale = $seo['locale'] ?? str_replace('_', '-', app()->getLocale());
     $seoTitle = $seo['title'] ?? 'Mahdieh Baghoolizadeh - Brand Identity Designer';
     $seoDescription = $seo['description'] ?? 'Brand identity, visual systems, and packaging design.';
-    $seoImage = $seo['image'] ?? url('/og-image.png');
+    $seoImage = $seo['image'] ?? url('/og-image.svg');
     $seoUrl = $seo['url'] ?? url()->current();
     $seoCanonical = $seo['canonical'] ?? $seoUrl;
     $seoRobots = $seo['robots'] ?? 'index, follow, max-image-preview:large';
