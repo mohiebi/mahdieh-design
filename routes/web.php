@@ -11,7 +11,12 @@ use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BriefController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\RobotsController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/robots.txt', RobotsController::class)->name('robots');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::get('/', [PortfolioController::class, 'home'])->name('home');
 Route::get('/process', [PortfolioController::class, 'process'])->name('process');
