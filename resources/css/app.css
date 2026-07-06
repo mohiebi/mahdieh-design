@@ -6,9 +6,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+FONTIRAN fonts are proprietary software. License details: https://fontiran.com/about-licenses
+This project uses these fonts under license codes:
+Peyda: F4S3CJNU
+Damoon: X9DYRULO
+*/
+
 @font-face {
   font-family: "Damoon";
-  src: url("../fonts/fa/Damoon-Old-Light.ttf") format("truetype");
+  src: url("../fonts/fa/DAMOON-Light.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -16,7 +23,7 @@
 
 @font-face {
   font-family: "Damoon";
-  src: url("../fonts/fa/Damoon-Old-Regular.ttf") format("truetype");
+  src: url("../fonts/fa/DAMOON-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -24,7 +31,7 @@
 
 @font-face {
   font-family: "Damoon";
-  src: url("../fonts/fa/Damoon-Old-Bold.ttf") format("truetype");
+  src: url("../fonts/fa/DAMOON-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;

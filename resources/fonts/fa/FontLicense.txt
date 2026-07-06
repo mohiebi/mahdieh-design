@@ -1,0 +1,9 @@
+FONTIRAN fonts are proprietary software. License details:
+https://fontiran.com/about-licenses
+
+This project uses these fonts under the following license codes:
+
+Peyda: F4S3CJNU
+Damoon: X9DYRULO
+
+Replace each placeholder above with the matching 6 digit FontIran license code.
