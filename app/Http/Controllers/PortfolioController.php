@@ -6,6 +6,7 @@ use App\Models\Package;
 use App\Models\Project;
 use App\Models\Recommendation;
 use App\Models\Service;
+use App\Support\Seo;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -30,6 +31,12 @@ class PortfolioController extends Controller
     {
         return Inertia::render('home', [
             'locale' => $locale,
+            'seo' => Seo::page(
+                'Mahdieh Baghoolizadeh - Brand Identity Designer',
+                "I'm Mahdieh Baghoolizadeh, a brand strategist and visual identity designer creating clear, memorable brand systems for ambitious teams.",
+                '/',
+                $locale
+            ),
             'projects' => fn () => $this->publishedProjects()->map(fn (Project $project) => $this->projectPayload($project, $locale)),
             'recommendations' => fn () => Recommendation::active()
                 ->orderBy('sort_order')
@@ -63,6 +70,12 @@ class PortfolioController extends Controller
 
         return Inertia::render('projects/index', [
             'locale' => $locale,
+            'seo' => Seo::page(
+                'Projects',
+                'A curated archive of brand identities, campaigns, packaging systems, and product work by Mahdieh Baghoolizadeh.',
+                '/projects',
+                $locale
+            ),
             'projects' => fn () => $this->publishedProjects($scope)->map(fn (Project $project) => $this->projectPayload($project, $locale)),
             'scope' => $scope,
         ]);
@@ -87,6 +100,12 @@ class PortfolioController extends Controller
     {
         return Inertia::render('process', [
             'locale' => $locale,
+            'seo' => Seo::page(
+                'Process',
+                'How a brand identity project unfolds with Mahdieh Baghoolizadeh, from discovery and strategy to final delivery.',
+                '/process',
+                $locale
+            ),
         ]);
     }
 
@@ -117,6 +136,12 @@ class PortfolioController extends Controller
 
         return Inertia::render('services/index', [
             'locale' => $locale,
+            'seo' => Seo::page(
+                'Services',
+                'Brand strategy, visual identity, packaging design, and environmental design services for ambitious brands.',
+                '/services',
+                $locale
+            ),
             'services' => $services,
             'packages' => $packages,
         ]);
@@ -189,16 +214,18 @@ class PortfolioController extends Controller
             })
             ->values();
 
+        $packagePayload = $this->packagePayload($pkg, $locale);
+
         return Inertia::render('packages/show', [
             'locale' => $locale,
-            'package' => $this->packagePayload($pkg, $locale),
+            'package' => $packagePayload,
             'projects' => fn () => $relatedProjects->map(fn (Project $project) => $this->projectPayload($project, $locale)),
-            'og' => [
-                'title'       => $pkg->title.' — Mahdieh Baghoolizadeh',
-                'description' => $pkg->summary ?? 'Brand identity package — view what\'s included and get in touch.',
-                'image'       => url('/og-image.svg'),
-                'url'         => url()->current(),
-            ],
+            'seo' => Seo::package(
+                $pkg,
+                $locale,
+                $packagePayload['title'],
+                $packagePayload['summary'] ?? 'Brand identity package - view what is included and get in touch.'
+            ),
         ]);
     }
 
@@ -232,10 +259,18 @@ class PortfolioController extends Controller
             })
             ->values();
 
+        $servicePayload = $this->servicePayload($svc, $locale);
+
         return Inertia::render('services/show', [
             'locale' => $locale,
-            'service' => $this->servicePayload($svc, $locale),
+            'service' => $servicePayload,
             'projects' => fn () => $relatedProjects->map(fn (Project $project) => $this->projectPayload($project, $locale)),
+            'seo' => Seo::service(
+                $svc,
+                $locale,
+                $servicePayload['title'],
+                $servicePayload['summary'] ?? 'Brand identity service by Mahdieh Baghoolizadeh.'
+            ),
         ]);
     }
 
@@ -272,19 +307,21 @@ class PortfolioController extends Controller
 
         $cover = $project->loadMissing('media')->media->firstWhere('is_cover', true)
             ?? $project->media->firstWhere('type', 'image');
-        $coverUrl = $cover ? url($cover->url) : url('/og-image.svg');
+        $coverUrl = $cover ? url($cover->url) : url('/og-image.png');
+        $projectPayload = $this->projectPayload($project->loadMissing(['sections', 'services', 'media']), $locale);
 
         return Inertia::render('projects/show', [
             'locale' => $locale,
-            'project' => fn () => $this->projectPayload($project->loadMissing(['sections', 'services', 'media']), $locale),
+            'project' => fn () => $projectPayload,
             'previousProject' => fn () => $this->projectPayload($previous, $locale),
             'nextProject' => fn () => $this->projectPayload($next, $locale),
-            'og' => [
-                'title'       => $project->title.' — Mahdieh Baghoolizadeh',
-                'description' => $project->description ?? $project->category,
-                'image'       => $coverUrl,
-                'url'         => url()->current(),
-            ],
+            'seo' => Seo::project(
+                $project,
+                $locale,
+                $projectPayload['title'],
+                $projectPayload['description'] ?? $projectPayload['category'],
+                $coverUrl
+            ),
         ]);
     }
 

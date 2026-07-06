@@ -15,12 +15,7 @@ type Props = {
 export default function ProjectShow({ project, previousProject, nextProject, locale = 'en' }: Props) {
   return (
     <div dir={pageDir(locale)} lang={locale} className={pageClass(locale)}>
-      <Head title={project.title}>
-        <meta name="description" content={project.description} />
-        <meta property="og:title" content={`${project.title} - Mahdieh`} />
-        <meta property="og:description" content={project.description} />
-        <meta property="og:image" content={project.image} />
-      </Head>
+      <Head title={project.title} />
       <Nav locale={locale} />
       <ProjectTemplate project={project} previousProject={previousProject} nextProject={nextProject} locale={locale} />
       <Footer locale={locale} />

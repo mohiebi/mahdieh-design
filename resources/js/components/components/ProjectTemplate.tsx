@@ -78,6 +78,9 @@ export function ProjectTemplate({ project, previousProject, nextProject, locale 
             <img
               src={project.image}
               alt={t.imageAlt(project.title, project.category)}
+              fetchPriority="high"
+              decoding="async"
+              sizes="(min-width: 1400px) 1400px, 100vw"
               className="w-full h-auto block"
             />
           </motion.div>
@@ -142,6 +145,9 @@ export function ProjectTemplate({ project, previousProject, nextProject, locale 
                       <img
                         src={image}
                         alt={t.galleryAlt(project.title, index + 1)}
+                        loading="lazy"
+                        decoding="async"
+                        sizes="(min-width: 1400px) 1400px, 100vw"
                         className="w-full h-auto block"
                       />
                     </div>

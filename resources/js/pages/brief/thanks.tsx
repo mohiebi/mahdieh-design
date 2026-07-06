@@ -23,9 +23,7 @@ export default function BriefThanks({ calendlyUrl, locale = 'en' }: Props) {
 
   return (
     <div dir={pageDir(locale)} lang={locale} className={pageClass(locale)}>
-      <Head title={t.headTitle}>
-        <meta name="description" content={t.meta} />
-      </Head>
+      <Head title={t.headTitle} />
       <Nav locale={locale} />
       <main>
         <section className="relative pt-32 pb-24 lg:pt-44 lg:pb-40 px-6 lg:px-12 grain overflow-hidden">

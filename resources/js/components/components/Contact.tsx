@@ -52,6 +52,9 @@ export function Contact({ locale = "en" }: ContactProps) {
         src={contactBg}
         alt=""
         aria-hidden
+        loading="lazy"
+        decoding="async"
+        sizes="100vw"
         initial={{ scale: 1.15, opacity: 0 }}
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true, amount: 0.2 }}

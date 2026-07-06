@@ -151,6 +151,8 @@ export function Work({
                         src={p.image}
                         alt={`${p.title} - ${p.category}`}
                         loading="lazy"
+                        decoding="async"
+                        sizes="(min-width: 1024px) 58vw, 100vw"
                         initial={{ scale: 1.08 }}
                         whileInView={{ scale: 1 }}
                         viewport={{ once: true, amount: 0.2 }}

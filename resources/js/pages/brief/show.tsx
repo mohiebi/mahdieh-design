@@ -23,9 +23,7 @@ export default function BriefShow({ questions, locale = 'en' }: Props) {
 
   return (
     <div dir={pageDir(locale)} lang={locale} className={pageClass(locale)}>
-      <Head title={t.headTitle}>
-        <meta name="description" content={t.meta} />
-      </Head>
+      <Head title={t.headTitle} />
       <Nav locale={locale} />
       <main>
         <Brief questions={questions} locale={locale} />

@@ -38,6 +38,9 @@ function Avatar({ name, avatarPath }: { name: string; avatarPath: string | null 
       <img
         src={avatarPath}
         alt={name}
+        loading="lazy"
+        decoding="async"
+        sizes="56px"
         style={avatarStyle}
         className="rounded-full object-cover border border-border flex-shrink-0"
       />

@@ -24,9 +24,7 @@ export default function ServiceShow({ service, projects, locale = 'en' }: Props)
 
   return (
     <div dir={pageDir(locale)} lang={locale} className={pageClass(locale)}>
-      <Head title={service.title}>
-        <meta name="description" content={service.summary} />
-      </Head>
+      <Head title={service.title} />
       <Nav locale={locale} />
 
       <main>
@@ -109,6 +107,8 @@ export default function ServiceShow({ service, projects, locale = 'en' }: Props)
                         src={project.image}
                         alt={`${project.title} - ${project.category}`}
                         loading="lazy"
+                        decoding="async"
+                        sizes="(min-width: 1024px) 1024px, 100vw"
                         className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     </div>

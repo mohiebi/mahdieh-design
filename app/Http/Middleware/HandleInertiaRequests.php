@@ -2,12 +2,21 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Seo;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
     protected $rootView = 'app';
+
+    protected $withoutSsr = [
+        'admin*',
+        'login',
+        'register',
+        'brief*',
+        'de/brief*',
+    ];
 
     public function version(Request $request): ?string
     {
@@ -32,13 +41,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'calendlyUrl' => config('services.calendly_url'),
             'contactEmail' => config('services.contact_email'),
-            // Default OG — individual pages override by passing their own 'og' prop
-            'og' => [
-                'title'       => 'Mahdieh Baghoolizadeh — Brand Identity Designer',
-                'description' => 'Brand identity, visual systems, and packaging design. Tehran-based creative studio.',
-                'image'       => url('/og-image.svg'),
-                'url'         => url()->current(),
-            ],
+            'seo' => Seo::defaults($request),
         ];
     }
 }

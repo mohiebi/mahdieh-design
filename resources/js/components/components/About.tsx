@@ -47,6 +47,9 @@ export function About({ locale = "en" }: AboutProps) {
                 <motion.img
                   src={portrait}
                   alt="Mahdieh Baghoolizadeh"
+                  loading="lazy"
+                  decoding="async"
+                  sizes="280px"
                   initial={{ scale: 1.1 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true, amount: 0.3 }}

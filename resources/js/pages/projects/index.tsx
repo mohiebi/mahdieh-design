@@ -15,12 +15,7 @@ type Props = {
 export default function ProjectsIndex({ projects, scope, locale = 'en' }: Props) {
   return (
     <div dir={pageDir(locale)} lang={locale} className={pageClass(locale)}>
-      <Head title="Projects">
-        <meta
-          name="description"
-          content="A curated archive of identities, campaigns and product work from 2022 to 2026."
-        />
-      </Head>
+      <Head title="Projects" />
       <Nav locale={locale} />
       <main className="pt-16">
         <Work projects={projects} scope={scope} showScopeFilter locale={locale} />

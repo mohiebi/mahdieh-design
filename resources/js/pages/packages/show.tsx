@@ -63,9 +63,7 @@ export default function PackageShow({ package: pkg, projects, locale = 'en' }: P
 
   return (
     <div dir={pageDir(locale)} lang={locale} className={pageClass(locale)}>
-      <Head title={`${pkg.title} — Mahdieh Baghoolizadeh`}>
-        {pkg.summary && <meta name="description" content={pkg.summary} />}
-      </Head>
+      <Head title={pkg.title} />
       <Nav locale={locale} />
 
       <main>
@@ -225,6 +223,8 @@ export default function PackageShow({ package: pkg, projects, locale = 'en' }: P
                         src={project.image}
                         alt={`${project.title} — ${project.category}`}
                         loading="lazy"
+                        decoding="async"
+                        sizes="(min-width: 1024px) 1024px, 100vw"
                         className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     </div>

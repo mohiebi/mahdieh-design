@@ -13,9 +13,7 @@ export default function ProcessPage({ locale = 'en' }: Props) {
 
   return (
     <div dir={pageDir(locale)} lang={locale} className={pageClass(locale)}>
-      <Head title={t.headTitle}>
-        <meta name="description" content={t.description} />
-      </Head>
+      <Head title={t.headTitle} />
       <Nav locale={locale} />
       <main className="pt-16">
         <Process locale={locale} />
