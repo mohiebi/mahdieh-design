@@ -1,7 +1,5 @@
 <?php
 
-use App\Models\Project;
-
 it('renders canonical and hreflang tags for public pages', function (): void {
     $projectsUrl = url('/projects');
 
@@ -25,36 +23,16 @@ it('serves robots txt with the sitemap location', function (): void {
         ->assertOk()
         ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
         ->assertSee('Disallow: /admin')
-        ->assertSee('Sitemap: '.url('/sitemap.xml'));
+        ->assertSee('Sitemap: https://mahdiehdesign.com/sitemap.xml');
 });
 
-it('serves a public sitemap with localized project URLs only for published projects', function (): void {
-    Project::create([
-        'slug' => 'published-project',
-        'title' => 'Published Project',
-        'client' => 'Client',
-        'year' => '2026',
-        'category' => 'Branding',
-        'description' => 'Visible project.',
-        'sort_order' => 0,
-        'is_published' => true,
-    ]);
-
-    Project::create([
-        'slug' => 'draft-project',
-        'title' => 'Draft Project',
-        'client' => 'Client',
-        'year' => '2026',
-        'category' => 'Branding',
-        'description' => 'Hidden project.',
-        'sort_order' => 1,
-        'is_published' => false,
-    ]);
-
+it('serves the static XML sitemap Google can read', function (): void {
     $this->get('/sitemap.xml')
         ->assertOk()
         ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
-        ->assertSee(url('/projects/published-project'))
-        ->assertSee(url('/de/projects/published-project'))
-        ->assertDontSee('draft-project');
+        ->assertSee('<?xml version="1.0" encoding="UTF-8"?>', false)
+        ->assertSee('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', false)
+        ->assertSee('https://mahdiehdesign.com/projects/arianet')
+        ->assertSee('https://mahdiehdesign.com/services/visual-identity')
+        ->assertSee('https://mahdiehdesign.com/packages/full-branding-package');
 });

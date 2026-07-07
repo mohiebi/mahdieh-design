@@ -18,7 +18,7 @@ class RobotsController extends Controller
             'Disallow: /de/brief',
             'Disallow: /de/brief/',
             '',
-            'Sitemap: '.url('/sitemap.xml'),
+            'Sitemap: https://mahdiehdesign.com/sitemap.xml',
             '',
         ];
 
