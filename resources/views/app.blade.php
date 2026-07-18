@@ -3,7 +3,7 @@
     $seoLocale = $seo['locale'] ?? str_replace('_', '-', app()->getLocale());
     $seoTitle = $seo['title'] ?? 'Mahdieh Baghoolizadeh - Brand Identity Designer';
     $seoDescription = $seo['description'] ?? 'Brand identity, visual systems, and packaging design.';
-    $seoImage = $seo['image'] ?? url('/og-image.svg');
+    $seoImage = $seo['image'] ?? url('/og-image.png');
     $seoUrl = $seo['url'] ?? url()->current();
     $seoCanonical = $seo['canonical'] ?? $seoUrl;
     $seoRobots = $seo['robots'] ?? 'index, follow, max-image-preview:large';
@@ -32,6 +32,11 @@
         <meta property="og:title"       content="{{ $seoTitle }}">
         <meta property="og:description" content="{{ $seoDescription }}">
         <meta property="og:image"       content="{{ $seoImage }}">
+        @if (str_ends_with($seoImage, '/og-image.png'))
+            <meta property="og:image:type"   content="image/png">
+            <meta property="og:image:width"  content="1200">
+            <meta property="og:image:height" content="630">
+        @endif
         <meta property="og:url"         content="{{ $seoUrl }}">
         <meta property="og:locale"      content="{{ $seoLocale === 'de' ? 'de_DE' : 'en_US' }}">
 

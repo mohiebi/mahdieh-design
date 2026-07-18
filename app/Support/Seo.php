@@ -332,7 +332,7 @@ class Seo
 
     private static function defaultImage(): string
     {
-        return url('/og-image.svg');
+        return url('/og-image.png');
     }
 
     private static function currencyForLocale(string $locale): string

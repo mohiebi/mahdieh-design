@@ -307,7 +307,7 @@ class PortfolioController extends Controller
 
         $cover = $project->loadMissing('media')->media->firstWhere('is_cover', true)
             ?? $project->media->firstWhere('type', 'image');
-        $coverUrl = $cover ? url($cover->url) : url('/og-image.svg');
+        $coverUrl = $cover ? url($cover->url) : url('/og-image.png');
         $projectPayload = $this->projectPayload($project->loadMissing(['sections', 'services', 'media']), $locale);
 
         return Inertia::render('projects/show', [
