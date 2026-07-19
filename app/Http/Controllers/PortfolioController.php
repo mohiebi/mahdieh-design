@@ -201,17 +201,8 @@ class PortfolioController extends Controller
 
         abort_unless($pkg, 404);
 
-        $matchLabels = $pkg->services
-            ->flatMap(fn (Service $s) => collect($s->match_labels ?? []))
-            ->map(fn (string $l) => strtolower($l))
-            ->unique();
-
         $relatedProjects = $this->publishedProjects()
-            ->filter(function (Project $project) use ($matchLabels): bool {
-                return $project->services->pluck('label')->contains(
-                    fn (string $label) => $matchLabels->contains(strtolower($label))
-                );
-            })
+            ->where('package_id', $pkg->id)
             ->values();
 
         $packagePayload = $this->packagePayload($pkg, $locale);

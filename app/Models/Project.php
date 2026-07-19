@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Project extends Model
@@ -22,6 +23,7 @@ class Project extends Model
         'location_de',
         'credit',
         'credit_de',
+        'package_id',
         'sort_order',
         'is_published',
     ];
@@ -57,6 +59,11 @@ class Project extends Model
     public function sections(): HasMany
     {
         return $this->hasMany(ProjectSection::class)->orderBy('sort_order');
+    }
+
+    public function package(): BelongsTo
+    {
+        return $this->belongsTo(Package::class);
     }
 
     public function services(): HasMany

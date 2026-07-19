@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Package;
 use App\Models\Project;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,6 +44,7 @@ class ProjectController extends Controller
     {
         return Inertia::render('admin/projects/form', [
             'project' => null,
+            'packages' => $this->packages(),
         ]);
     }
 
@@ -78,6 +80,7 @@ class ProjectController extends Controller
                 'location_de' => $project->location_de,
                 'credit' => $project->credit,
                 'credit_de' => $project->credit_de,
+                'package_id' => $project->package_id,
                 'sort_order' => $project->sort_order,
                 'is_published' => $project->is_published,
                 'sections' => $project->sections->map(fn ($section) => [
@@ -96,6 +99,7 @@ class ProjectController extends Controller
                     'sort_order' => $media->sort_order,
                 ]),
             ],
+            'packages' => $this->packages(),
         ]);
     }
 
@@ -134,6 +138,7 @@ class ProjectController extends Controller
             'location_de' => ['nullable', 'string', 'max:255'],
             'credit' => ['nullable', 'string', 'max:255'],
             'credit_de' => ['nullable', 'string', 'max:255'],
+            'package_id' => ['nullable', 'integer', Rule::exists('packages', 'id')],
             'sort_order' => ['required', 'integer', 'min:0'],
             'is_published' => ['boolean'],
             'sections' => ['array'],
@@ -176,6 +181,7 @@ class ProjectController extends Controller
                 'location_de' => $validated['location_de'] ?? null,
                 'credit' => $validated['credit'] ?? null,
                 'credit_de' => $validated['credit_de'] ?? null,
+                'package_id' => $validated['package_id'] ?? null,
                 'sort_order' => $validated['sort_order'],
                 'is_published' => $request->boolean('is_published'),
             ],
@@ -200,6 +206,14 @@ class ProjectController extends Controller
                 })
                 ->values(),
         ];
+    }
+
+    private function packages()
+    {
+        return Package::query()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get(['id', 'title']);
     }
 
     private function syncRelations(Project $project, array $data): void
