@@ -2,6 +2,7 @@
 
 use App\Models\BriefQuestion;
 use App\Models\BriefSubmission;
+use App\Models\Package;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Support\Facades\File;
@@ -120,6 +121,57 @@ it('only renders published project pages publicly', function (): void {
 
     $this->get('/projects/published')->assertOk();
     $this->get('/projects/draft')->assertNotFound();
+});
+
+it('only shows projects explicitly linked to a package on its public page', function (): void {
+    $package = Package::create([
+        'slug' => 'identity-package',
+        'title' => 'Identity Package',
+        'deliverables' => ['Brand strategy'],
+        'is_active' => true,
+    ]);
+
+    $linkedProject = Project::create([
+        'slug' => 'linked-project',
+        'title' => 'Linked Project',
+        'client' => 'Client',
+        'year' => '2026',
+        'category' => 'Branding',
+        'description' => 'Explicitly linked.',
+        'package_id' => $package->id,
+        'sort_order' => 0,
+        'is_published' => true,
+    ]);
+
+    Project::create([
+        'slug' => 'unlinked-project',
+        'title' => 'Unlinked Project',
+        'client' => 'Client',
+        'year' => '2026',
+        'category' => 'Branding',
+        'description' => 'Not linked.',
+        'sort_order' => 1,
+        'is_published' => true,
+    ]);
+
+    Project::create([
+        'slug' => 'draft-linked-project',
+        'title' => 'Draft Linked Project',
+        'client' => 'Client',
+        'year' => '2026',
+        'category' => 'Branding',
+        'description' => 'Linked but hidden.',
+        'package_id' => $package->id,
+        'sort_order' => 2,
+        'is_published' => false,
+    ]);
+
+    $this->get("/packages/{$package->slug}")
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('packages/show')
+            ->has('projects', 1)
+            ->where('projects.0.slug', $linkedProject->slug));
 });
 
 it('renders the Persian process page', function (): void {
