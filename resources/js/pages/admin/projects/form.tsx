@@ -38,6 +38,7 @@ type ProjectFormData = {
   location_de: string;
   credit: string;
   credit_de: string;
+  package_id: number | null;
   sort_order: number;
   is_published: boolean;
   sections: LocalizedSectionInput[];
@@ -47,6 +48,7 @@ type ProjectFormData = {
 
 type Props = {
   project: (ProjectFormData & { id: number }) | null;
+  packages: { id: number; title: string }[];
 };
 
 const blank: ProjectFormData = {
@@ -63,6 +65,7 @@ const blank: ProjectFormData = {
   location_de: '',
   credit: '',
   credit_de: '',
+  package_id: null,
   sort_order: 0,
   is_published: true,
   sections: [{ body: '', body_de: '' }],
@@ -77,7 +80,7 @@ const localizedProjectFields = [
   { key: 'credit', label: 'Credit' },
 ] as const;
 
-export default function ProjectForm({ project }: Props) {
+export default function ProjectForm({ project, packages }: Props) {
   const form = useForm<ProjectFormData>(project ?? blank);
   const title = project ? `Edit ${project.title}` : 'New project';
 
@@ -184,6 +187,20 @@ export default function ProjectForm({ project }: Props) {
               {form.errors[key] && <span className="text-sm text-accent lg:col-span-2">{form.errors[key]}</span>}
             </fieldset>
           ))}
+          <label className="block">
+            <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-muted-foreground">Package</span>
+            <select
+              value={form.data.package_id ?? ''}
+              onChange={(event) => form.setData('package_id', event.target.value ? Number(event.target.value) : null)}
+              className={adminInputClass}
+            >
+              <option value="">No package</option>
+              {packages.map((pkg) => (
+                <option key={pkg.id} value={pkg.id}>{pkg.title}</option>
+              ))}
+            </select>
+            {form.errors.package_id && <span className="mt-2 block text-sm text-accent">{form.errors.package_id}</span>}
+          </label>
           <label className="block">
             <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-muted-foreground">Sort order</span>
             <input
