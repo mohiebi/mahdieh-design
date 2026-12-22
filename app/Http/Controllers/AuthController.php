@@ -19,7 +19,8 @@ class AuthController extends Controller
 
         return Inertia::render('auth/login', [
             'redirect' => $redirect,
-            'locale' => $this->resolveLocale($redirect),
+            'locale' => $request->query('locale') === 'de' ? 'de' : $this->resolveLocale($redirect),
+            'passwordReset' => $request->session()->get('password_reset', false),
         ]);
     }
 

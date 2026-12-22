@@ -14,6 +14,8 @@ class HandleInertiaRequests extends Middleware
         'admin*',
         'login',
         'register',
+        'forgot-password',
+        'reset-password/*',
         'brief*',
         'de/brief*',
     ];

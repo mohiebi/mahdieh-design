@@ -259,7 +259,7 @@ class Seo
         $path = '/'.$request->path();
 
         return $request->is('admin*')
-            || $request->is('login', 'register', 'brief*', 'de/brief*')
+            || $request->is('login', 'register', 'forgot-password', 'reset-password/*', 'brief*', 'de/brief*')
             || Str::startsWith($routeName, 'admin.')
             || in_array($routeName, ['login', 'register'], true)
             || Str::startsWith($routeName, 'brief.')

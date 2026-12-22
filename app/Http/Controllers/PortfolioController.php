@@ -353,7 +353,13 @@ class PortfolioController extends Controller
             'location' => $this->localized($project, 'location', $locale),
             'credit' => $this->localized($project, 'credit', $locale),
             'content' => $project->sections->map(fn ($section) => $this->localized($section, 'body', $locale))->values(),
-            'videos' => $media->where('type', 'video')->pluck('url')->values(),
+            'videos' => $media->where('type', 'video')->pluck('url')->map(function (string $url): string {
+                if (preg_match('~^/img/project-media/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+\.(?:mp4|webm))$~D', $url, $parts)) {
+                    return route('project-videos.show', ['projectSlug' => $parts[1], 'filename' => $parts[2]], absolute: false);
+                }
+
+                return $url;
+            })->values(),
             'galleryImages' => $media->where('type', 'image')->reject(fn ($item) => $item->is_cover)->pluck('url')->values(),
         ];
     }

@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Services\Translation\AzureTranslator;
 use App\Services\Translation\DeepLTranslator;
 use App\Services\Translation\MachineTranslator;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -21,6 +23,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        //
+        ResetPassword::createUrlUsing(fn (CanResetPassword $user, string $token): string => route('password.reset', [
+            'token' => $token,
+            'email' => $user->getEmailForPasswordReset(),
+            'locale' => request()->input('locale') === 'de' ? 'de' : 'en',
+        ]));
     }
 }
