@@ -11,6 +11,8 @@ use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BriefController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ProjectVideoController;
+use App\Http\Controllers\PasswordRecoveryController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +31,9 @@ Route::get('/packages/{slug}', [PortfolioController::class, 'package'])->name('p
 Route::get('/packages/{slug}/fa', [PortfolioController::class, 'packageFa'])->name('packages.show.fa');
 Route::get('/projects', [PortfolioController::class, 'index'])->name('projects.index');
 Route::get('/projects/{project:slug}', [PortfolioController::class, 'show'])->name('projects.show');
+Route::get('/project-videos/{projectSlug}/{filename}', ProjectVideoController::class)
+    ->where(['projectSlug' => '[a-zA-Z0-9_-]+', 'filename' => '[a-zA-Z0-9_-]+\.(?:mp4|webm)'])
+    ->name('project-videos.show');
 
 Route::prefix('{locale}')
     ->whereIn('locale', ['de'])
@@ -43,6 +48,10 @@ Route::prefix('{locale}')
     });
 
 Route::middleware('guest')->group(function (): void {
+    Route::get('/forgot-password', [PasswordRecoveryController::class, 'requestLink'])->name('password.request');
+    Route::post('/forgot-password', [PasswordRecoveryController::class, 'sendLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordRecoveryController::class, 'edit'])->name('password.reset');
+    Route::post('/reset-password', [PasswordRecoveryController::class, 'update'])->middleware('throttle:5,1')->name('password.update');
     Route::get('/login', [AuthController::class, 'login'])->name('login');
     Route::post('/login', [AuthController::class, 'authenticate'])->name('login.store');
     Route::get('/register', [AuthController::class, 'register'])->name('register');

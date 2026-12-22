@@ -58,14 +58,23 @@ it('allows admins to create and update projects', function (): void {
         'title' => 'Updated Project',
         'is_published' => false,
         'media' => [
+            ['type' => 'image', 'url' => '/img/gallery-first.webp', 'alt_text' => 'Gallery first', 'is_cover' => false],
             ['type' => 'image', 'url' => $project->media->first()->url, 'alt_text' => 'Cover', 'is_cover' => true],
+            ['type' => 'image', 'url' => '/img/gallery-last.webp', 'alt_text' => 'Gallery last', 'is_cover' => false],
         ],
     ])->assertRedirect('/admin/projects');
 
     expect($project->refresh()->title)->toBe('Updated Project')
         ->and($project->is_published)->toBeFalse();
 
-    expect($project->media->first()->url)->toStartWith('/img/project-media/test-project/');
+    $this->get("/admin/projects/{$project->slug}/edit")
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('project.media.0.alt_text', 'Gallery first')
+            ->where('project.media.1.alt_text', 'Cover')
+            ->where('project.media.1.is_cover', true)
+            ->where('project.media.2.alt_text', 'Gallery last'));
+
+    expect($project->media->where('is_cover', true)->sole()->url)->toStartWith('/img/project-media/test-project/');
 
     File::deleteDirectory(public_path('img/project-media/test-project'));
 });
