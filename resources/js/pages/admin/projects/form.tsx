@@ -1,5 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
-import { FormEvent } from 'react';
+import { GripVertical } from 'lucide-react';
+import { FormEvent, useState } from 'react';
 import { AdminLayout, adminInputClass, adminSmallInputClass } from '../AdminLayout';
 
 type MediaInput = {
@@ -82,7 +83,23 @@ const localizedProjectFields = [
 
 export default function ProjectForm({ project, packages }: Props) {
   const form = useForm<ProjectFormData>(project ?? blank);
+  const [dragging, setDragging] = useState<number | null>(null);
+  const [dropTarget, setDropTarget] = useState<number | null>(null);
   const title = project ? `Edit ${project.title}` : 'New project';
+
+  const moveMedia = (from: number, to: number) => {
+    if (from === to || to < 0 || to >= form.data.media.length) return;
+
+    const next = [...form.data.media];
+    const [item] = next.splice(from, 1);
+    next.splice(to, 0, item);
+    form.setData('media', next);
+  };
+
+  const clearDrag = () => {
+    setDragging(null);
+    setDropTarget(null);
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -115,7 +132,7 @@ export default function ProjectForm({ project, packages }: Props) {
                   data: String(reader.result),
                 },
                 alt_text: '',
-                is_cover: !isVideo && !form.data.media.some((item) => item.is_cover),
+                is_cover: false,
               });
             };
             reader.readAsDataURL(file);
@@ -123,10 +140,15 @@ export default function ProjectForm({ project, packages }: Props) {
       ),
     );
 
-    form.setData((data) => ({
-      ...data,
-      media: [...data.media.filter((item) => item.url || item.upload), ...uploadedMedia],
-    }));
+    form.setData((data) => {
+      const existing = data.media.filter((item) => item.url || item.upload);
+      if (!existing.some((item) => item.is_cover)) {
+        const firstImage = uploadedMedia.find((item) => item.type === 'image');
+        if (firstImage) firstImage.is_cover = true;
+      }
+
+      return { ...data, media: [...existing, ...uploadedMedia] };
+    });
   };
 
   const setSectionItem = (index: number, key: keyof LocalizedSectionInput, value: string) => {
@@ -284,9 +306,55 @@ export default function ProjectForm({ project, packages }: Props) {
               </button>
             </div>
           </div>
-          <div className="space-y-5">
+          <div data-media-list className="space-y-5">
             {form.data.media.map((media, index) => (
-              <div key={index} className="grid grid-cols-1 lg:grid-cols-[120px_1fr_1fr_110px_44px] gap-4 border border-border p-4">
+              <div
+                key={index}
+                className={`grid grid-cols-1 items-center gap-4 border p-4 lg:grid-cols-[120px_100px_minmax(0,1fr)_minmax(0,1fr)_90px_44px] ${dropTarget === index ? 'border-accent' : 'border-border'} ${dragging === index ? 'opacity-50' : ''}`}
+                onDragOver={(event) => {
+                  if (dragging === null) return;
+                  event.preventDefault();
+                  event.dataTransfer.dropEffect = 'move';
+                  setDropTarget(index);
+                }}
+                onDrop={(event) => {
+                  if (dragging === null) return;
+                  event.preventDefault();
+                  moveMedia(dragging, index);
+                  clearDrag();
+                }}
+              >
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    draggable={form.data.media.length > 1}
+                    onDragStart={(event) => {
+                      event.dataTransfer.effectAllowed = 'move';
+                      event.dataTransfer.setData('text/plain', String(index));
+                      setDragging(index);
+                    }}
+                    onDragEnd={clearDrag}
+                    onKeyDown={(event) => {
+                      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+                      event.preventDefault();
+                      const destination = index + (event.key === 'ArrowUp' ? -1 : 1);
+                      const handles = event.currentTarget.closest('[data-media-list]')?.querySelectorAll<HTMLButtonElement>('[data-media-handle]');
+                      moveMedia(index, destination);
+                      handles?.[destination]?.focus();
+                    }}
+                    data-media-handle
+                    aria-label={`Reorder media row ${index + 1} of ${form.data.media.length}. Use the up or down arrow keys.`}
+                    title="Drag to reorder or use the up and down arrow keys"
+                    className="flex h-11 w-8 shrink-0 cursor-grab items-center justify-center text-muted-foreground hover:text-foreground active:cursor-grabbing"
+                  >
+                    <GripVertical className="size-5" aria-hidden />
+                  </button>
+                  <div className="flex h-14 w-20 items-center justify-center overflow-hidden rounded border border-border text-xs text-muted-foreground">
+                    {media.type === 'image' && (media.upload?.data || media.url.trim()) ? (
+                      <img src={media.upload?.data || media.url.trim()} alt="" loading="lazy" draggable={false} referrerPolicy="no-referrer" className="h-full w-full object-contain" />
+                    ) : media.type === 'video' ? 'Video' : 'No image'}
+                  </div>
+                </div>
                 <select
                   value={media.type}
                   onChange={(event) => {
@@ -345,12 +413,12 @@ export default function ProjectForm({ project, packages }: Props) {
                   </svg>
                 </button>
                 {form.errors[`media.${index}.upload.data` as keyof typeof form.errors] && (
-                  <p className="lg:col-span-5 text-sm text-accent">
+                  <p className="lg:col-span-6 text-sm text-accent">
                     {form.errors[`media.${index}.upload.data` as keyof typeof form.errors]}
                   </p>
                 )}
                 {form.errors[`media.${index}.url` as keyof typeof form.errors] && (
-                  <p className="lg:col-span-5 text-sm text-accent">
+                  <p className="lg:col-span-6 text-sm text-accent">
                     {form.errors[`media.${index}.url` as keyof typeof form.errors]}
                   </p>
                 )}

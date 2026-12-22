@@ -7,9 +7,10 @@ import { pageClass, pageDir, siteCopy, type Locale } from '@/lib/i18n';
 type Props = {
   redirect?: string;
   locale?: Locale;
+  passwordReset?: boolean;
 };
 
-export default function Login({ redirect = '', locale = 'en' }: Props) {
+export default function Login({ redirect = '', locale = 'en', passwordReset = false }: Props) {
   const t = siteCopy[locale].auth;
   const { data, setData, post, processing, errors } = useForm({
     email: '',
@@ -37,6 +38,7 @@ export default function Login({ redirect = '', locale = 'en' }: Props) {
           </h1>
 
           <form onSubmit={submit} className="border-t border-border pt-10 space-y-8">
+            {passwordReset && <p role="status">{locale === 'de' ? 'Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.' : 'Your password was changed. You can now log in.'}</p>}
             <label className="block">
               <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-muted-foreground">{t.email}</span>
               <input
@@ -60,6 +62,10 @@ export default function Login({ redirect = '', locale = 'en' }: Props) {
               />
               {errors.password && <span className="mt-2 block text-sm text-accent">{errors.password}</span>}
             </label>
+
+            <Link href={`/forgot-password?locale=${locale}`} className="inline-block text-sm text-foreground underline">
+              {locale === 'de' ? 'Passwort vergessen?' : 'Forgot password?'}
+            </Link>
 
             <div className="flex flex-wrap items-center justify-between gap-5">
               <label className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground cursor-pointer min-h-[44px]">

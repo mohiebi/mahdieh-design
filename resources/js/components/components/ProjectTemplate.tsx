@@ -125,13 +125,13 @@ export function ProjectTemplate({ project, previousProject, nextProject, locale 
               {videos.length > 0 && (
                 <div className="space-y-6 mb-6">
                   {videos.map((video) => (
-                    <div key={video} className="aspect-video overflow-hidden bg-muted">
+                    <div key={video} className="aspect-video overflow-hidden bg-black">
                       <video
                         src={video}
                         controls
                         playsInline
                         preload="metadata"
-                        className="w-full h-full object-cover"
+                        className="block h-full w-full object-contain"
                       />
                     </div>
                   ))}
